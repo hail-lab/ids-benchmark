@@ -3,17 +3,18 @@
 ## Overview
 
 This repository implements a controlled audit of evaluation assumptions in
-machine learning-based network intrusion detection. Eight ML/DL models are
+machine learning-based network intrusion detection. Nine ML/DL models are
 evaluated across three standard IDS datasets (CICIDS2017, ToN-IoT, UNSW-NB15)
 under identical leakage-controlled preprocessing and five-fold stratified
 cross-validation for both binary and multi-class tasks (48
 model-dataset-task combinations). Rather than proposing a new detector, the
-study isolates and quantifies three reproducible failure modes that distort
+study isolates and quantifies four reproducible failure modes that distort
 headline IDS performance numbers reported in the literature.
+The eight core models are trained by `src/train_all.py`; the ninth, an FT-Transformer added during peer review, is in `revision/` (see `revision/README.md`).
 
 **Paper:** *Failure Modes in Machine Learning-Based Intrusion Detection:
 Partitioning Inflation, Identifier Leakage, Multi-Class Collapse, and
-Dataset-Specific Feature Dependence* - under revision at *Heliyon*.
+Dataset-Specific Feature Dependence*. *Heliyon* 13 (2027) e45839. https://doi.org/10.1016/j.heliyon.2026.e45839
 
 **Authors:** S. Aljaloud and A. Alshammari, University of Ha'il, Saudi Arabia.
 
@@ -100,7 +101,7 @@ The preprocessing module drops identifier columns (IPs, ports, flow IDs,
 timestamps) by default. The same script with `LEAKAGE_PATTERNS=[]` produces
 the leaky parquet used in Failure Mode I; see step 7.
 
-### 4. Train all models (8 models x 3 datasets x 2 tasks = 48 combinations)
+### 4. Train the core models (8 models x 3 datasets x 2 tasks = 48 combinations; the ninth model, FT-Transformer, is in `revision/`)
 
 ```
 python src/train_all.py
@@ -227,14 +228,16 @@ seaborn, scipy.
 If you use this code or build on the failure-mode audit, please cite:
 
 ```bibtex
-@article{aljaloud2026failuremodes,
-  title   = {Failure Modes in Machine Learning-Based Intrusion Detection:
-             Partitioning Inflation, Identifier Leakage, Multi-Class
-             Collapse, and Dataset-Specific Feature Dependence},
+@article{aljaloud2027failuremodes,
+  title   = {Failure modes in machine learning-based intrusion detection:
+             Partitioning inflation, identifier leakage, multi-class
+             collapse, and dataset-specific feature dependence},
   author  = {Aljaloud, Saud and Alshammari, Abdullah},
   journal = {Heliyon},
-  year    = {2026},
-  note    = {Submitted}
+  volume  = {13},
+  pages   = {e45839},
+  year    = {2027},
+  doi     = {10.1016/j.heliyon.2026.e45839}
 }
 ```
 ## License
